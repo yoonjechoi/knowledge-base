@@ -16,3 +16,4 @@
 | 2026-11-11 | 파일 이름에 윈도우 금지 문자(\ / : * ? " < > \|)를 쓰지 않는 규칙을 schema 틀 · ingest · query 에 | templates/schema.md, skills/ingest, skills/query | 윈도우에서 제목에 : ? 가 든 원자료 파일이 안 만들어질 수 있음(코드 읽기로 찾음) |
 | 2026-11-11 | wiki.py commit 추가(적은 파일만, git 이름 · 이메일 없으면 kb 로) — 스킬들이 git 을 직접 치지 않고 이것으로 커밋 | scripts/wiki.py, skills/* | 윈도우 VM 시험: git 이름 없는 컴퓨터에서 찾기의 log 커밋이 실패함 |
 | 2026-11-11 | 1.0.2 — git 이름 · 이메일이 어디에도 없으면 setup · commit 이 지식베이스 저장소 안에만(--local) knowledge-base · kb@localhost 로 정함(전역 · 다른 저장소 · 이미 있는 값은 그대로, 옛 지식베이스도 다음 커밋 때 채움). 1.0.1 의 커밋마다 -c 로 넣던 방식을 바꿈 | scripts/wiki.py | 저장소 주인 결정(A안) |
+| 2026-11-11 | 1.0.3 — 개체는 정식 이름 + 줄임말(aliases), 원자료 목록 · 표는 줄이지 않음, query 는 두 이름으로 찾고 「없다」 전에 raw 도 찾음, lint 는 줄임말 · 정식 이름 중복을 봄 | skills/ingest · query · lint, templates/schema.md | KEI 실습 시험: 「원안위」로만 적혀 「원자력안전위원회」 질문을 못 이음, 44개 명단이 「등 19개」로 줄어 빠짐 |

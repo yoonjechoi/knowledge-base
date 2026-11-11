@@ -192,6 +192,13 @@ class Docs(unittest.TestCase):
         for f in ("templates/schema.md", "skills/ingest/SKILL.md", "skills/query/SKILL.md"):
             self.assertIn('`\\ / : * ? " < > |`', (PLUGIN / f).read_text(encoding="utf-8"), f)
 
+    def test_names_and_lists_rules(self):
+        ingest = (PLUGIN / "skills/ingest/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("정식 이름(줄임말)", ingest)
+        self.assertIn("목록 · 표는 줄이지 않는다", ingest)
+        self.assertIn("정식 이름과 줄임말 둘 다", (PLUGIN / "skills/query/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("aliases:", (PLUGIN / "templates/schema.md").read_text(encoding="utf-8"))
+
     def test_log_prefix_is_gist_form(self):
         for f in ("templates/log.md", "templates/schema.md", "skills/ingest/SKILL.md", "skills/query/SKILL.md", "skills/lint/SKILL.md"):
             self.assertRegex((PLUGIN / f).read_text(encoding="utf-8"), r"## \[(YYYY-MM-DD|오늘|\{\{오늘\}\})\] (ingest|query|lint|setup) \|", f)
